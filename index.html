@@ -39,6 +39,8 @@
       --accent-soft: #f7efe2;
       --border: #e6dac6;
       --shadow: 0 8px 28px rgba(44, 36, 27, 0.08);
+      --pill-shadow: 0 6px 18px rgba(44, 36, 27, 0.08);
+      --avatar-ring: rgba(184, 115, 51, 0.45);
     }
 
     @media (prefers-color-scheme: dark) {
@@ -51,6 +53,8 @@
         --accent-soft: #2a2118;
         --border: #3a2e23;
         --shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+        --pill-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        --avatar-ring: rgba(217, 155, 82, 0.5);
       }
     }
 
@@ -118,31 +122,32 @@
     }
 
     .hero-content {
-      padding: 28px 24px 16px;
+      padding: 28px 24px 18px;
       text-align: center;
       border-bottom: 1px solid var(--border);
     }
 
     h1 {
-      font-size: clamp(1.7rem, 5vw, 2.35rem);
+      font-size: clamp(1.45rem, 4.4vw, 2.15rem);
       font-weight: 700;
-      line-height: 2;
+      line-height: 1.95;
+      text-wrap: balance;
       color: var(--text);
       margin-bottom: 14px;
     }
 
     /* Author Bar */
     .author-bar {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 14px;
-      padding: 12px 20px;
+      padding: 10px 22px 10px 14px;
       background: var(--accent-soft);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      max-width: 340px;
-      margin: 10px auto 14px;
+      border: none;
+      border-radius: 999px;
+      box-shadow: var(--pill-shadow);
+      margin: 8px auto 12px;
+      max-width: 100%;
     }
 
     .author-avatar {
@@ -150,26 +155,31 @@
       height: 76px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2.5px solid var(--accent);
+      object-position: center top;
+      border: 2px solid var(--avatar-ring);
       background: #d8c7b0;
       flex-shrink: 0;
     }
 
     .author-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
       text-align: right;
-      line-height: 1.6;
     }
 
     .author-name {
       font-size: 1.05rem;
       font-weight: 700;
+      line-height: 1.7;
       color: var(--text);
       display: block;
     }
 
     .author-label {
-      text-align: center;
-      font-size: 0.88rem;
+      text-align: right;
+      font-size: 0.86rem;
+      line-height: 1.6;
       color: var(--muted);
       display: block;
     }
@@ -341,6 +351,8 @@
     @media (max-width: 540px) {
       body { font-size: 16.5px; line-height: 2.3; }
       .hero-content { padding: 20px 16px 14px; }
+      .author-bar { padding: 8px 16px 8px 10px; gap: 12px; }
+      .author-avatar { width: 64px; height: 64px; }
       .essay-body { padding: 18px 18px 28px; }
       .share-section { padding: 18px 16px 24px; }
     }
@@ -372,7 +384,7 @@
           />
           <div class="author-info">
             <span class="author-name">عاطف ارزاف</span>
-            <span class="author-label">تحریر</span>
+            <span class="author-label">از قلم</span>
           </div>
         </div>
       </header>
@@ -523,7 +535,7 @@
     </article>
 
     <footer>
-      © <span id="year"></span> عاطف ارزاف 
+      © <span id="year"></span> عاطف ارزاف — تحریر و ترتیب
     </footer>
   </div>
 
