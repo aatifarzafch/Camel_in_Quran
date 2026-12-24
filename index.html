@@ -161,27 +161,24 @@
       flex-shrink: 0;
     }
 
-    .author-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
+    .author-byline {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
       text-align: right;
+      line-height: 1.7;
+    }
+
+    .author-prefix {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--muted);
     }
 
     .author-name {
-      font-size: 1.05rem;
+      font-size: 1.22rem;
       font-weight: 700;
-      line-height: 1.7;
       color: var(--text);
-      display: block;
-    }
-
-    .author-label {
-      text-align: right;
-      font-size: 0.86rem;
-      line-height: 1.6;
-      color: var(--muted);
-      display: block;
     }
 
     /* Body Content */
@@ -353,6 +350,7 @@
       .hero-content { padding: 20px 16px 14px; }
       .author-bar { padding: 8px 16px 8px 10px; gap: 12px; }
       .author-avatar { width: 64px; height: 64px; }
+      .author-name { font-size: 1.12rem; }
       .essay-body { padding: 18px 18px 28px; }
       .share-section { padding: 18px 16px 24px; }
     }
@@ -383,8 +381,10 @@
             alt="عاطف ارزاف"
           />
           <div class="author-info">
-            <span class="author-name">عاطف ارزاف</span>
-            <span class="author-label">از قلم</span>
+            <span class="author-byline">
+              <span class="author-prefix">تحریر:</span>
+              <strong class="author-name">عاطف ارزاف</strong>
+            </span>
           </div>
         </div>
       </header>
