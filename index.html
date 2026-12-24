@@ -11,10 +11,10 @@
 
   <!-- Open Graph / Facebook / WhatsApp Preview Metadata -->
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://<your-username>.github.io/<your-repo-name>/" />
+  <meta property="og:url" content="https://aatifarzafch.github.io/Camel_in_Quran/" />
   <meta property="og:title" content="اونٹ کی تخلیق: قدرت کا ایک حیرت انگیز شاہکار" />
   <meta property="og:description" content="’’کیا یہ اونٹ کو نہیں دیکھتے کہ اسے کیسے پیدا کیا گیا؟‘‘ (سورۃ الغاشیہ، آیت 17) — صحرا کے جہاز کی حیرت انگیز جسمانی ساخت اور قدرت کی نشانیوں پر ایک مکمل مضمون۔" />
-  <meta property="og:image" content="https://<your-username>.github.io/<your-repo-name>/Camel.jpg" />
+  <meta property="og:image" content="https://aatifarzafch.github.io/Camel_in_Quran/Camel.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="اونٹ کی تخلیق: قدرت کا ایک حیرت انگیز شاہکار" />
   <meta name="twitter:description" content="سورۃ الغاشیہ آیت 17 کی روشنی میں اونٹ کی حیرت انگیز تخلیق پر مضمون از عاطف ارزاف۔" />
-  <meta name="twitter:image" content="https://<your-username>.github.io/<your-repo-name>/Camel.jpg" />
+  <meta name="twitter:image" content="https://aatifarzafch.github.io/Camel_in_Quran/Camel.jpg" />
 
   <!-- Urdu Nastaliq & Arabic Quranic Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,6 +39,8 @@
       --accent-soft: #f7efe2;
       --border: #e6dac6;
       --shadow: 0 8px 28px rgba(44, 36, 27, 0.08);
+      --pill-shadow: 0 6px 18px rgba(44, 36, 27, 0.08);
+      --avatar-ring: rgba(184, 115, 51, 0.45);
     }
 
     @media (prefers-color-scheme: dark) {
@@ -51,6 +53,8 @@
         --accent-soft: #2a2118;
         --border: #3a2e23;
         --shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+        --pill-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        --avatar-ring: rgba(217, 155, 82, 0.5);
       }
     }
 
@@ -118,15 +122,16 @@
     }
 
     .hero-content {
-      padding: 28px 24px 12px;
+      padding: 28px 24px 18px;
       text-align: center;
       border-bottom: 1px solid var(--border);
     }
 
     h1 {
-      font-size: clamp(1.7rem, 5vw, 2.35rem);
+      font-size: clamp(1.45rem, 4.4vw, 2.15rem);
       font-weight: 700;
-      line-height: 2;
+      line-height: 1.95;
+      text-wrap: balance;
       color: var(--text);
       margin-bottom: 14px;
     }
@@ -135,40 +140,45 @@
     .author-bar {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      padding: 8px 18px;
+      gap: 14px;
+      padding: 10px 22px 10px 14px;
       background: var(--accent-soft);
-      border: 1px solid var(--border);
+      border: none;
       border-radius: 999px;
-      margin: 8px auto 14px;
+      box-shadow: var(--pill-shadow);
+      margin: 8px auto 12px;
+      max-width: 100%;
     }
 
     .author-avatar {
-      width: 44px;
-      height: 44px;
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--accent);
+      object-position: center top;
+      border: 2px solid var(--avatar-ring);
       background: #d8c7b0;
+      flex-shrink: 0;
     }
 
-    .author-info {
+    .author-byline {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
       text-align: right;
-      line-height: 1.6;
+      line-height: 1.7;
+    }
+
+    .author-prefix {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--muted);
     }
 
     .author-name {
-      font-size: 0.98rem;
+      font-size: 1.22rem;
       font-weight: 700;
       color: var(--text);
-      display: block;
-    }
-
-    .author-label {
-      font-size: 0.88rem;
-      text-align: center;
-      color: var(--muted);
-      display: block;
     }
 
     /* Body Content */
@@ -337,7 +347,10 @@
 
     @media (max-width: 540px) {
       body { font-size: 16.5px; line-height: 2.3; }
-      .hero-content { padding: 20px 16px 10px; }
+      .hero-content { padding: 20px 16px 14px; }
+      .author-bar { padding: 8px 16px 8px 10px; gap: 12px; }
+      .author-avatar { width: 64px; height: 64px; }
+      .author-name { font-size: 1.12rem; }
       .essay-body { padding: 18px 18px 28px; }
       .share-section { padding: 18px 16px 24px; }
     }
@@ -368,8 +381,10 @@
             alt="عاطف ارزاف"
           />
           <div class="author-info">
-            <span class="author-name">عاطف ارزاف</span>
-            <span class="author-label">تحریر</span>
+            <span class="author-byline">
+              <span class="author-prefix">تحریر:</span>
+              <strong class="author-name">عاطف ارزاف</strong>
+            </span>
           </div>
         </div>
       </header>
@@ -487,7 +502,7 @@
 
         <div class="quran-box">
           <span class="arabic-verse">"أَفَلَا يَنظُرُونَ إِلَى الْإِبِلِ كَيْفَ خُلِقَتْ"</span>
-          <div class="verse-translation">’’کیا یہ اونٹ کو نہیں دیکھتے کہ اسے کیسے پیدا کیا گیا؟‘‘</div>
+          <div class="verse-translation">ترجمہ: ’’کیا یہ اونٹ کو نہیں دیکھتے کہ اسے کیسے پیدا کیا گیا؟‘‘</div>
         </div>
 
         <p>ذرا سوچیے!</p>
@@ -520,7 +535,7 @@
     </article>
 
     <footer>
-      © <span id="year"></span> عاطف ارزاف — تمام حقوق محفوظ ہیں
+      © <span id="year"></span> عاطف ارزاف — تحریر و ترتیب
     </footer>
   </div>
 
